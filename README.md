@@ -1,3 +1,5 @@
+> This repo also contains [`admin/`](admin/README.md): a private business admin (invoicing, books, CRM, email, social, events) replacing Bonsai, Wave, Metricool and Brevo.
+
 # social-mcp
 
 An MCP server that lets AI agents find, read and analyse **TikTok, Instagram and LinkedIn** content.

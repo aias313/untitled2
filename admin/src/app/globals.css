@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #0f1115;
+  --color-muted: #5b6270;
+  --color-line: #e5e7eb;
+  --color-canvas: #f6f6f4;
+  --color-accent: #2e5e96;
+}
+
+@layer base {
+  body { @apply bg-canvas text-ink antialiased; }
+  h1 { @apply text-xl font-semibold tracking-tight; }
+  h2 { @apply text-base font-semibold; }
+  a { @apply text-accent; }
+  label { @apply text-sm font-medium text-ink; }
+}
+
+@layer components {
+  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm shadow-xs outline-none focus:border-accent focus:ring-2 focus:ring-accent/20; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-ink px-3.5 py-2 text-sm font-medium text-white no-underline hover:bg-ink/85 disabled:opacity-50 cursor-pointer; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink no-underline hover:bg-canvas cursor-pointer; }
+  .btn-danger { @apply inline-flex items-center justify-center rounded-md border border-red-200 bg-white px-3.5 py-2 text-sm font-medium text-red-700 hover:bg-red-50 cursor-pointer; }
+  .btn-sm { @apply px-2.5 py-1 text-xs; }
+  .card { @apply rounded-lg border border-line bg-white; }
+  .table { @apply w-full text-sm; }
+  .table th { @apply border-b border-line px-4 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-muted; }
+  .table td { @apply border-b border-line px-4 py-2.5 align-top; }
+  .table tr:last-child td { @apply border-b-0; }
+  .table a { @apply font-medium text-ink no-underline hover:text-accent; }
+}
