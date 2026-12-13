@@ -14,7 +14,10 @@ const BUSINESSES = [
     senderName: "Ottawa Ad Club", senderEmail: "info@ottawaadclub.ca", replyTo: "info@ottawaadclub.ca",
     logoUrl: "https://ottawaadclub.ca/images/Untitled.png",
   },
-  { name: "CMC", shortName: "CMC", color: "#2E5E96", invoicePrefix: "CMC-" },
+  {
+    name: "Canadian Marketing Calendar", shortName: "CMC", color: "#C83030",
+    website: "https://marketingcalendar.ca", invoicePrefix: "CMC-",
+  },
 ];
 
 const CATEGORIES: [string, "income" | "expense"][] = [
@@ -28,8 +31,10 @@ const CATEGORIES: [string, "income" | "expense"][] = [
 
 async function main() {
   for (const b of BUSINESSES) {
-    const found = await db.select().from(schema.businesses).where(eq(schema.businesses.name, b.name));
+    const found = await db.select().from(schema.businesses).where(eq(schema.businesses.shortName, b.shortName));
     if (found.length === 0) await db.insert(schema.businesses).values(b);
+    // Fill in details for businesses seeded earlier as placeholders, without overwriting your edits.
+    else if (found[0].name === found[0].shortName) await db.update(schema.businesses).set({ name: b.name, website: b.website }).where(eq(schema.businesses.id, found[0].id));
   }
   const cats = await db.select().from(schema.categories);
   for (const [name, kind] of CATEGORIES) {

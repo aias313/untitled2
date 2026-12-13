@@ -1,6 +1,6 @@
 # Business Admin
 
-One private admin for running Marcus & Muse, the Ottawa Ad Club, CMC and anything else you add.
+One private admin for running Marcus & Muse, the Ottawa Ad Club, the Canadian Marketing Calendar and anything else you add.
 It is built to replace:
 
 | Tool | Replaced by |
@@ -9,7 +9,7 @@ It is built to replace:
 | **Wave** | Transactions (bank CSV import, categories, GST/HST split), Reports (P&L, sales tax, CSV export) |
 | **Metricool** | Social: calendar, multi-network composer with character limits, scheduling, results |
 | **Brevo** | Email campaigns, lists, templates, CASL consent tracking, unsubscribe, open/click stats |
-| **OAC / CMC management** | Events and registrations, Members and renewals, Sponsors (with one-click invoicing) |
+| **OAC / Canadian Marketing Calendar** | Events and registrations, Members and renewals, Sponsors (with one-click invoicing) |
 
 Everything belongs to a **business**. The switcher at the top filters every page to one business, or
 shows all of them together; the Overview then breaks revenue, expenses and receivables down by business.
